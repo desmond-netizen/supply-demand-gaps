@@ -1,0 +1,420 @@
+[
+ {
+  "trade": "water well service",
+  "us_companies_per_100k_people": 1.514,
+  "categories": [
+   "well_drilling"
+  ],
+  "name_has": "(water )?wells? drill|\\bwells? (pump|repair)|wells? (&|and) (pump|septic|water)|pump(s|ing)? (&|and) wells?\\b|\\bwells? (service|company|contract)|drilling.{0,12}(water|well|pump)|(water|artesian) wells\\b",
+  "name_must_not_have": "oil ?(field|well)|energy (serv|inc|llc|corp)|directional|foundation"
+ },
+ {
+  "trade": "well drilling",
+  "us_companies_per_100k_people": 1.612,
+  "categories": [
+   "well_drilling"
+  ],
+  "name_has": "\\b(?:well ?(drill|pump|service|works)|water wells?\\b|(drill|pump)(ing|s)? (and|&) (well|pump|drill)|artesian well|geothermal drill|wells? (and|&) pump|drilling (co|inc|llc|company|service|contract))",
+  "name_must_not_have": "\\b(?:oils?\\b|wellness|horizontal|directional|foundation|core\\b|concrete|gass?\\b|offshore|blasts?\\b|petrol|energy|museum|piers?\\b|swimming|windmill|historic|be well|live well|celwell)"
+ },
+ {
+  "trade": "septic pumping",
+  "us_companies_per_100k_people": 2.066,
+  "categories": [
+   "septic_service"
+  ],
+  "name_has": "\\bseptics?\\b|(sewage|cesspool|grease trap|porta|sewer tank) (pump\\w*|service|clean\\w*)|cesspool|honey ?wagon",
+  "name_must_not_have": "\\b(?:aseptic|supply|pump station|design|inspections? only|tank manufactur|restroom trailer)"
+ },
+ {
+  "trade": "septic tank installation",
+  "us_companies_per_100k_people": 2.033,
+  "categories": [
+   "septic_service"
+  ],
+  "name_has": "\\bseptic|\\bcesspool|onsite wastewater|\\bdrain ?field",
+  "name_must_not_have": "portable toilet|porta|pipe supply|hydrojet only"
+ },
+ {
+  "trade": "mobile home movers",
+  "us_companies_per_100k_people": 0.183,
+  "categories": [],
+  "name_has": "(mobile|manufactured|modular|trailer) (home|house)s? .{0,20}(mov|transport|haul|toter|set ?up|relocat|service|install|level)|(mov|transport|haul|toter).{0,14} (mobile|manufactured) home|house (mov(ers|ing)|lift|rais)|structural mov",
+  "name_must_not_have": "self storage|community|\\bpark\\b|homes? sales|parts|insurance|plumb|repair and remodel"
+ },
+ {
+  "trade": "mobile home repair",
+  "us_companies_per_100k_people": 0.195,
+  "categories": [
+   "mobile_home_repair"
+  ],
+  "name_has": "\\b(mobile|manufactured|modular) homes? (repairs?|service|services|remodel\\w*|roof\\w*|parts|level\\w*|improvement|maint\\w*|set ?up|transport|mov\\w+|skirting|install\\w*|renovat\\w*|construction|contract\\w*|solutions|specialists?|doctor|handyman|rehab)\\b|\\b(home|house) level\\w*|\\bre ?leveling\\b|\\bmobile home.{0,16}\\b(repairs?|services?)\\b",
+  "name_must_not_have": "\\b(?:real estate|rv park|table|campground|next level|(home|house) levels?\\b|level up|notary|mortgage|finance)"
+ },
+ {
+  "trade": "pole barn builders",
+  "us_companies_per_100k_people": 0.39,
+  "categories": [],
+  "name_has": "\\bpole (barn|building|shed)s?\\b|post frame|\\bbarn(s)? (builder|construct|compan)|(metal|steel|morton|cleary|agricultural|farm|lester|wick|fbi) buildings?\\b|barndomin|barnominium|(barns?|garages?) (and|&) (barns?|garages?|sheds)|\\bbuilders? of barns",
+  "name_must_not_have": "steel building supply|veterin|auto|coffee|horse|museum|wedding|venue|products|brokers|historic|metal building supply|cafe|portable"
+ },
+ {
+  "trade": "barndominium builders",
+  "us_companies_per_100k_people": 0.36,
+  "categories": [],
+  "name_has": "\\b(?:barndo|(pole|post frame|metal|steel) (barn|building)s?\\b|post ?frame|barns? (build|construct)|(steel|metal) homes?\\b|barn builders|morton buildings|lester buildings|cleary building|wick buildings)",
+  "name_must_not_have": "\\b(?:antique|wedding|tavern|grills?\\b|museum|supply|scraps?\\b|animal|events?\\b|church|coffee|convenience|bikes?\\b|community|products|roofing|department|demolition)"
+ },
+ {
+  "trade": "metal building contractors",
+  "us_companies_per_100k_people": 0.51,
+  "categories": [],
+  "name_has": "(metal|steel) (building|garage|barn|struct|carport)s?|pole (barn|building)s?|post frame|\\bcarports?\\b|pre ?engineered|\\bbarndominium",
+  "name_must_not_have": "museum|historic|church|wedding|venue|event|apartment|red iron barn grill|restaurant"
+ },
+ {
+  "trade": "house lifting",
+  "us_companies_per_100k_people": 0.752,
+  "categories": [
+   "foundation_repair"
+  ],
+  "name_has": "\\b(house|home) (lift(ing|ers?)|rais(ing|ers?)|level(ing|ers?)|jacking|elevation)\\b|\\bhouse (movers?|moving)\\b|\\bstructural (mov|lift|rais|elevat)\\w*|\\bfoundation (repair|rais|level|lift)\\w*|\\bbuilding (rais|level|lift)\\w*|pier (and|&) beam",
+  "name_must_not_have": "elevators?|house moving (co|company|service)|storage|packing|open house|level (up|one)|mobile home"
+ },
+ {
+  "trade": "crane rental",
+  "us_companies_per_100k_people": 0.837,
+  "categories": [
+   "crane_service"
+  ],
+  "name_has": "\\bcranes? (rental|service|co\\b|company|hire|works|&|and|inc|llc|corp|rigging|lift)|\\bcranes\\b|\\b(industrial|construction|tower|mobile|boom|truck|hydraulic|city|bay|coast|valley|state|american|national) crane$",
+  "name_must_not_have": "john crane|paper crane|eight cranes|crane creek|tree|shrub|cleaner|\\bsigns?\\b|konecranes|overhead crane|counsel|therap|acupunct|school|crane (and|&) (son|associat|co\\b|company)|\\blaw|insur|realt|real estate|hotel|\\binn\\b|farm|ichabod|church|frasier|sandhill|mortgage|museum|silica"
+ },
+ {
+  "trade": "dumpster rental",
+  "us_companies_per_100k_people": 1.482,
+  "categories": [
+   "dumpster_rental"
+  ],
+  "name_has": "\\b(?:dumpsters?\\b|roll ?offs?\\b|bin there dump that|waste containers?|dump trailer rental|trash container)",
+  "name_must_not_have": "\\b(?:pad clean|dumpster div|diving|enclosure|washs?\\b|clean(ing|ers)\\b|sanitiz|shipping|storage|divers?|towing|bumper)"
+ },
+ {
+  "trade": "portable toilet rental",
+  "us_companies_per_100k_people": 0.411,
+  "categories": [],
+  "name_has": "\\bport(a|able|o) ?(toilet|potty|potties|john|johns|jon|jons|restroom|can|cans|san|bathroom|sanitation)s?\\b|restroom trailer|(luxury|mobile|event) (restroom|toilet)s?|\\bpottys\\b|\\bjohnny on the spot\\b|\\bunited site services\\b|\\bporta ?kleen|\\bhoney ?bucket|\\btoilets? rental",
+  "name_must_not_have": "potty training|\\bdogs?\\b|\\bpets?\\b|puppy|carpet|upholstery|\\bkids?\\b|flower"
+ },
+ {
+  "trade": "party bus rental",
+  "us_companies_per_100k_people": 0.248,
+  "categories": [
+   "party_bus_rental"
+  ],
+  "name_has": "party ?bus|(limo|limousines?) (& |and )?(\\S+ )?(bus|buses|coach|motorcoach)\\b|\\bbus.{0,8} limo|limobus",
+  "name_must_not_have": "messenger|repair|sales"
+ },
+ {
+  "trade": "tree removal",
+  "us_companies_per_100k_people": 6.514,
+  "categories": [
+   "tree_service"
+  ],
+  "name_has": "\\btrees? (service|services|removal|care|trimming|cutting|experts?|surgeons?|pros?|works?|co|company|specialists?|surgery|solutions|and stump|& stump|preservation|professionals?)\\b|stump (grind\\w*|removal)|\\barborists?\\b|arbor (care|tree|pro\\w*)|davey tree|treeworks",
+  "name_must_not_have": "\\b(?:christmas tree (farm|lot|shop|store)|christmas decor|dollar|family tree (health|med|maker|heal|dental|care center)|artificial|tree of life (health|church|cafe|minist|chiro|acup)|day ?care|child|school|dental|recovery|consign|massage|cafe|home care|senior|web\\b|health\\b|the olive tree|arborist supply|supply)"
+ },
+ {
+  "trade": "stump grinding",
+  "us_companies_per_100k_people": 6.51,
+  "categories": [
+   "tree_service"
+  ],
+  "name_has": "stump|\\btree (service|removal|care|cutting|trimming|work|expert|surgeon|doctor)|\\barborist|tree (co|company|pros?)\\b",
+  "name_must_not_have": "christmas|nursery|\\bfarms?\\b|apple tree|inn\\b|dollar|stump (town|house|sprouts)|stumptown|stumphouse|\\bcoffee|restaurant|stumpys|hatchet|curbside|family tree|dentist|preschool|learning"
+ },
+ {
+  "trade": "land clearing",
+  "us_companies_per_100k_people": 4.426,
+  "categories": [
+   "excavation_service"
+  ],
+  "name_has": "land ?clear|(brush|lot|site|tree|field|right of way) (clear|mulch|cutting|hog)|forestry mulch|brush (hog|mow|control)|bush ?hog|mulching|clearing (&|and)|(grading|excavating|excavation) (&|and) clearing|excavati(ng|on)|bulldoz|dozer",
+  "name_must_not_have": "hydro ?(vac|ex|dig|mulch|seed)|daylighting|clearing ?house|mulching supply|school|archaeolog|clearing (bank|corp)|brush (art|stroke)"
+ },
+ {
+  "trade": "forestry mulching",
+  "us_companies_per_100k_people": 0.211,
+  "categories": [],
+  "name_has": "\\bmulching\\b|(land|lot|tree|brush|site|right of way) ?clearing\\b|\\b(bush|brush) ?hog|brush (removal|control)|\\bforestry (services?|contract\\w*|clearing)",
+  "name_must_not_have": "paint|hair|makeup|air ?brush|clearing ?house|suppl(y|ies)|\\bstate of\\b|state forestry|department"
+ },
+ {
+  "trade": "excavation contractors",
+  "us_companies_per_100k_people": 4.923,
+  "categories": [
+   "excavation_service"
+  ],
+  "name_has": "\\b(?:excavat|earth ?mov|dirt ?work|site ?work|grading|land clearing|backhoe|trenching)",
+  "name_must_not_have": "\\b(?:archaeol|dental|paleos?\\b|sports card|upgrading|hydro ?excavation only|coins?\\b|museum|tutors?\\b|card grading|lumber grading|meat grading|(material|contractors?|landscape|landscaping) suppl)"
+ },
+ {
+  "trade": "gravel delivery",
+  "us_companies_per_100k_people": 0.961,
+  "categories": [
+   "sand_and_gravel_supplier"
+  ],
+  "name_has": "\\bgravel\\b|\\b(sand|dirt|rock|aggregate|topsoil|top soil|fill dirt|mulch|landscape materials?) (delivery|hauling|haulers?|supply|sales)\\b|\\b(concrete|sand|stone|materials|rock|hanson|marietta|cemex|vulcan|quarry) (and|&)? ?aggregates?\\b|\\baggregates\\b|\\baggregate (industries|co|inc|llc|supply|materials|products)\\b|crushed stone|\\btop ?soil\\b|\\bdump truck (service|hauling)|\\bsand (and|&) (gravel|stone|rock)",
+  "name_must_not_have": "\\b(?:bike|bicycle|cycl|gravel (road|hill|ridge|pit park|pond|lake|switch|springs?|creek|point|grinder|bar|lane|run|ln|rd|hollow|valley|bottom|branch|ford)|church|school|apart|cemetery|bar\\b|gym|granite|counter|racing|tile|tavern|race|parks?\\b|parking|travel|b&b|rv\\b|lodge|jewel|gem|beach|ride|music|record|vet\\w*|house|cafe|coffee|boutique|trail|fest|landing|financ|art\\b|gravel & |gravel girl|climb)"
+ },
+ {
+  "trade": "sealcoating",
+  "us_companies_per_100k_people": 2.35,
+  "categories": [
+   "paving_contractor"
+  ],
+  "name_has": "seal ?coat|asphalt (seal|maint|repair)|pavement (seal|maint|preserv)|(driveway|blacktop) seal|parking lot (maint|strip|seal)|line striping|asphalt (paving|service|contract)|jet ?black",
+  "name_must_not_have": ""
+ },
+ {
+  "trade": "parking lot striping",
+  "us_companies_per_100k_people": 3.538,
+  "categories": [
+   "paving_contractor"
+  ],
+  "name_has": "strip(ing|ers?)\\b|pavement mark|seal ?coat|parking lot (maint|service|paint|strip|repair|contract)|line paint|asphalt|\\bpaving",
+  "name_must_not_have": "strip(er|ers) (bass|cove|marina|boat|fish|club)|stripers? (bait|bar|grill|lake|tackle|guide)|\\bstripers?$|pin ?strip|stripping|exotic|striper|paving the way|plant|public works|airbrush|asphalt green|exchange|federal way|\\bcity of|skate"
+ },
+ {
+  "trade": "stamped concrete",
+  "us_companies_per_100k_people": 4.833,
+  "categories": [],
+  "name_has": "\\b(?:concrete)",
+  "name_must_not_have": "\\b(?:pumps?\\b|ready ?mix|redi ?mix|ready mixed|cutting|sawing|supply|blocks?\\b|products|plants?\\b|precast|pipes?\\b|batchs?\\b|materials|jungle|leveling|lifting|raising|jacking|polish|jewels?\\b|recycl|removal|association|asphalt and concrete supply|studio|skates?\\b|records)"
+ },
+ {
+  "trade": "concrete leveling",
+  "us_companies_per_100k_people": 0.576,
+  "categories": [],
+  "name_has": "concrete (level|lift|rais)|mud ?jack|slab ?jack|(slab|foam) (lift|level|jack|rais)|poly ?jack|\\blevel(ing)? concrete|foundation (repair|lift|level)|ram ?jack|(house|slab) leveling|a ?1 concrete leveling|groundworks",
+  "name_must_not_have": "supply"
+ },
+ {
+  "trade": "trenchless sewer repair",
+  "us_companies_per_100k_people": 0.571,
+  "categories": [],
+  "name_has": "trenchless|pipe ?(lining|bursting|relin)|sewer (line|repair|replace|service|lining|pipe|solution|special|contract|experts?|pros?|doctor|& drain|and drain)|(drain|rooter|plumbing) (& |and )?sewer|\\bno ?dig\\b|\\bcipp\\b",
+  "name_must_not_have": "suppl(y|ies)|district|authority|city of|(water|water &|water and) sewer (service|dep)|department|\\butility\\b|utilities|\\bboard\\b|\\bfiber\\b|rental|agency|commission|equipment|manufactur|products|magazine"
+ },
+ {
+  "trade": "basement waterproofing",
+  "us_companies_per_100k_people": 0.875,
+  "categories": [
+   "waterproofing"
+  ],
+  "name_has": "waterproof|basement (system|repair|dry|doctor|special|tech|solution|authority|crack|guy|wall)|dry basement|\\bdamp ?proof|crawl ?space",
+  "name_must_not_have": "jacket|apparel|record|membrane supply|manufactur|make ?up|cyber|swim|basement (systems of a|bar|theat|comedy)|supply"
+ },
+ {
+  "trade": "foundation repair",
+  "us_companies_per_100k_people": 1.138,
+  "categories": [
+   "foundation_repair"
+  ],
+  "name_has": "foundation (\\w+ )?(repair|leveling|crack|waterproof|restoration|recovery|stabil|rescue|doctor)|foundation (solution|special|system|expert|pro\\b|pros\\b|tech|contract|service|company|co\\b|works)|foundations? (&|and) (\\w+ )?(repair|waterproof|crawl|basement|drain|structur|concrete|house)|house (level|lifting)|(basement|crawl ?space) (waterproof|water|repair|solution|system|tech|doctor)|\\bram ?jack|mud ?jack|slab ?jack|concrete (level|lift|rais)|\\bgroundworks (foundation|of|\\w+$)|\\bdry ?pro\\b|structural repair",
+  "name_must_not_have": ""
+ },
+ {
+  "trade": "crawl space encapsulation",
+  "us_companies_per_100k_people": 1.334,
+  "categories": [
+   "waterproofing",
+   "foundation_repair"
+  ],
+  "name_has": "crawl ?space|encapsulat\\w*|basement (waterproof\\w*|repair|systems?|water|technolog\\w*)|\\bwaterproofing\\b|vapor barrier|foundation (repair|supportworks)|moisture (control|solutions)",
+  "name_must_not_have": "\\b(?:softgel|pharma|vitamin|label|asbestos|fabric|electronic|membrane|epoxy|roofing|financ|engineers?\\b|engineering|software|data|supply|arts?\\b)"
+ },
+ {
+  "trade": "chimney sweep",
+  "us_companies_per_100k_people": 1.534,
+  "categories": [
+   "chimney_sweep",
+   "chimney_service"
+  ],
+  "name_has": "\\bchimneys?\\b|(chim ?chim|fireplaces? (&|and)? ?(\\w+ )?(service|repair|clean|sweep|inspect))|\\bflue (tech|clean|serv|season|doc|steam|guy|pro)|chimcare",
+  "name_must_not_have": "rock\\b|\\bparks?\\b|\\bhill|chimney corner|trail|\\blake\\b|\\binn\\b|\\bfarms?\\b|\\bridge\\b|swift|\\bbeach\\b|cake"
+ },
+ {
+  "trade": "oil furnace repair",
+  "us_companies_per_100k_people": 0.207,
+  "categories": [],
+  "name_has": "\\boil (heat|burner|furnace|boiler)|burner (service|repair)|heating oil|\\bfuel oil|\\bfurnace (repair|service|cleaning|(and|&))|\\bfurnace co|oil (company )?(and|&) (heating|hvac|plumbing)|heating (and|&) oil|fuels? (and|&) (heating|hvac)|boiler (repair|service)",
+  "name_must_not_have": "oilfield|industrial|oil change|museum|market|coffee|historic|hot shop|glass"
+ },
+ {
+  "trade": "boiler repair",
+  "us_companies_per_100k_people": 0.144,
+  "categories": [],
+  "name_has": "\\bboilers?\\b",
+  "name_must_not_have": "boiler ?maker|boiler (room|bar|house|brew|shop|nine)|^the boiler|boilers? (bar|grill|pub|brew)|museum|union|local \\d|\\bfcu\\b|maple syrup|religious|insurance|tank co|inspection|crab|seafood|coffee|restaurant|manufact|\\bparts\\b"
+ },
+ {
+  "trade": "spray foam insulation",
+  "us_companies_per_100k_people": 1.989,
+  "categories": [
+   "insulation_installation"
+  ],
+  "name_has": "spray ?foam|\\binsulation\\b|\\binsulators?\\b|insulat(e|ing) (pro|co|america|usa|your)",
+  "name_must_not_have": "local \\d|suppl|distribut|specialty products"
+ },
+ {
+  "trade": "plaster repair",
+  "us_companies_per_100k_people": 2.3,
+  "categories": [
+   "plasterer",
+   "drywall_service",
+   "stucco_service"
+  ],
+  "name_has": "\\bplaster(er|ers|ing)?\\b|\\bdry ?wall\\b|\\bstucco\\b|sheet ?rock",
+  "name_must_not_have": "suppl|pool|\\bart\\b|paris\\b|union|\\blocal\\b|wholesale|\\btools?\\b|plaster (fun|craft|party)|ceramic|associat|distribut|master ?of ?plaster studio"
+ },
+ {
+  "trade": "pool demolition",
+  "us_companies_per_100k_people": 0.944,
+  "categories": [
+   "demolition_service"
+  ],
+  "name_has": "\\bdemolition|\\bdemo\\b|\\b(pool|swimming pool) (removal|demo|fill)|house wrecking|building wrecking|wrecking (company|corp|contract)",
+  "name_must_not_have": "auto|derby|car\\b|cars\\b|salvage|parts|military|ranch|studio|music|records|demo (day|team)|blade|tile ram|landfill|waste management"
+ },
+ {
+  "trade": "hot tub repair",
+  "us_companies_per_100k_people": 2.338,
+  "categories": [
+   "pool_and_hot_tub_service"
+  ],
+  "name_has": "\\b(hot ?tubs?|spas?|jacuzzi) (repair|doctor|medic\\b|tech|mover)|\\bhot ?tubs\\b|\\bhot tub (service|clean|rehab|and|&)|\\bpools? (and|&) (hot tub|spa)s?\\b",
+  "name_must_not_have": "\\bnail|day spa|massage|resort|hotel|cabin|lodge|\\bhair|salon|beauty|facial|rental|medical|sleeps|\\bw(ith)? |\\bbr\\b|bedroom|\\bview|cottage|getaway|retreat|villa|supply|supplies|emporium|condo|\\binn\\b|laser|homeowner|walk to"
+ },
+ {
+  "trade": "pond cleaning",
+  "us_companies_per_100k_people": 0.224,
+  "categories": [],
+  "name_has": "\\bponds? (clean|service|maint|manage|care|restor|build|install|doctor|pro\\b|pros\\b|guy|& (water|lake|land|garden|fountain|water)|and (water|lake|garden|fountain)|construct|design|repair|solution|special|supply|supplies|store|company|co\\b|inc|llc)|(lakes?|water ?gardens?|aquariums?|fountains?|waterfalls?|koi) (&|and) ponds?|lakes? (manage|restor|doctor)|aquatic (weed|manage|service|system|biolog)|\\bwater gardens?\\b|\\bpondscap|aquascap|solitude lake|\\bkoi pond",
+  "name_must_not_have": "district|\\bhoa\\b|apartment|condo|\\bpark\\b|village|resort|villas|tropical fish|\\binn\\b|aquatic (therapy|rehab)|restaurant|swim|old orchard koi|land rover"
+ },
+ {
+  "trade": "seawall repair",
+  "us_companies_per_100k_people": 0.228,
+  "categories": [],
+  "name_has": "\\bsea ?walls?\\b|\\bbulk ?heads?\\b|\\bmarine (construction|contract\\w*|builders|structures|piling)|shoreline (stabil|restor|protect|construct)|\\brip ?rap|(docks?|piers?) (and|&) (seawall|bulkhead|lift|dock|pier)s?|\\bdock (builders?|construction|repair|building)|\\bpile ?driving",
+  "name_must_not_have": "restaurant|tavern|\\bbar\\b|hotel|motel|\\binn\\b|apparel|coffee|condo|apartments|loading|door|landing|insulated|suppl(y|ies)|association|beach|bay ?(shore|front)|^(the )?sea ?wall$|hoonani|trail|\\bpark\\b|\\blot\\b|escape|plantation"
+ },
+ {
+  "trade": "hurricane shutters",
+  "us_companies_per_100k_people": 0.133,
+  "categories": [
+   "shutters"
+  ],
+  "name_has": "\\b(?:hurricane (shutter|protect|panel|window|screen|solution|shield|product|safe|impact|fabric|storm)|storm (shutter|protect|panel|screen)|(accordion|roll|rolling|roll ?up|roll ?down|bahama|security|aluminum|impact|exterior) shutters?\\b|shutters? (and|&) (impact|storm|hurricane)|(impact|storm|hurricane) (windows?|doors?) .*shutter|(rolladen|rollac|roll ?shield|qmi security)|storm ?(smart|guard) .*(shutter|hurricane))",
+  "name_must_not_have": "\\b(?:speeds?\\b|photos?\\b|studio|camera|films?\\b|medias?\\b|wedding|booths?\\b|bars?\\b|grills?\\b|books?\\b|hairs?\\b|salons?\\b|teas?\\b|plantation|repair phone|spirits|cocktail)"
+ },
+ {
+  "trade": "mobile rv repair",
+  "us_companies_per_100k_people": 0.882,
+  "categories": [
+   "recreation_vehicle_repair"
+  ],
+  "name_has": "\\b(rv|motor ?home|camper|travel trailer) (& \\w+ |and \\w+ |mobile )?(repairs?|services?|tech|techs|technician|doctor|maintenance|medic|mechanic|restoration)\\b|mobile rv",
+  "name_must_not_have": "\\bpark\\b|resort|campground|storage|detail|wash|insurance|rental"
+ },
+ {
+  "trade": "mobile diesel mechanic",
+  "us_companies_per_100k_people": 0.258,
+  "categories": [],
+  "name_has": "diesel.{0,24} (mobile|roadside|road service|on ?site)|(mobile|roadside|on ?site|24 ?(hr|hour|7)|247).{0,24} (diesel|truck|trailer|fleet|semi|heavy duty) ?.{0,14}(repair|service|mechanic|maint)|mobile diesel|(truck|trailer|fleet|semi|diesel).{0,20} (mobile|roadside|road) (repair|service|mechanic)|road ?side diesel|(mobile|roadside) (fleet|semi|big rig)",
+  "name_must_not_have": "detail|taco|food|\\bwash|glass|mobile rv|recreation|\\bgrill\\b|mobile home|sales|advertis|billboard|kitchen|\\bgame|tire (shop|store)|groom|alabama"
+ },
+ {
+  "trade": "forklift repair",
+  "us_companies_per_100k_people": 0.585,
+  "categories": [
+   "forklift_dealer"
+  ],
+  "name_has": "\\b(?:fork ?lifts?\\b|lift ?trucks?\\b|material handling)",
+  "name_must_not_have": "\\b(?:training|certif|school|academy|safety|rental only|driver|staffing)"
+ },
+ {
+  "trade": "hydraulic cylinder repair",
+  "us_companies_per_100k_people": 0.823,
+  "categories": [
+   "hydraulic_repair_service",
+   "hydraulic_equipment_supplier"
+  ],
+  "name_has": "\\bhydraulics?\\b.*(repair|service|cylinder|rebuild|hose)|\\bhydraulics\\b|cylinder repair",
+  "name_must_not_have": "elevator|cylinder head|fracturing|plumb|irrigat|restaurant|brew|drain|well drill"
+ },
+ {
+  "trade": "ice machine repair",
+  "us_companies_per_100k_people": 1.303,
+  "categories": [
+   "commercial_refrigeration"
+  ],
+  "name_has": "\\bice (machine|maker)s?\\b|(commercial|restaurant) (refrigerat\\w*|appliance|kitchen equipment|kitchen|equipment) (&|and)? ?(service|repair)|refrigeration|hoshizaki|manitowoc ice|easy ice",
+  "name_must_not_have": "transport refrig|thermo king|vending|shaved|snow|dry ice|school|college|supply|supplies|wholesale|\\bparts\\b|manufactur|united refrigeration|union|training|distribut|reddy ice|\\bhome finder"
+ },
+ {
+  "trade": "commercial refrigeration repair",
+  "us_companies_per_100k_people": 1.344,
+  "categories": [
+   "commercial_refrigeration"
+  ],
+  "name_has": "\\brefrigeration\\b|refrigerator repair|walk ?in cooler|ice machine (repair|service)|restaurant equipment (repair|service)",
+  "name_must_not_have": "supply|supplies|distribut|wholesale|school|union|transport refrig|thermo king|college|training"
+ },
+ {
+  "trade": "elevator repair",
+  "us_companies_per_100k_people": 0.685,
+  "categories": [
+   "elevator_service"
+  ],
+  "name_has": "\\belevators\\b|\\belevator (services?|repairs?|maint\\w*|inc|corp\\w*|llc|company|contract\\w*|solutions?|tech\\w*|systems?|install\\w*|inspect\\w*|specialists?|sales|modern\\w*|interiors?|cab|industries|group|professionals|constructors)\\b|escalator|\\botis elev|thyssenkrupp elev|tk elevator|\\bkone$|schindler elev|(home|residential|commercial|hydraulic) elevator|(stair|wheelchair|platform) ?lifts?\\b",
+  "name_must_not_have": "grain|\\bfarm|co ?op\\b|local \\d|union"
+ },
+ {
+  "trade": "asbestos testing",
+  "us_companies_per_100k_people": 0.587,
+  "categories": [
+   "environmental_testing_service"
+  ],
+  "name_has": "asbestos.*(test|inspect|survey|consult|lab|analy)|asbestos|industrial hygien",
+  "name_must_not_have": "law\\b|lawyer|attorney|mesothel|victim|cancer|union|local|workers|settlement|soil"
+ },
+ {
+  "trade": "bee removal",
+  "us_companies_per_100k_people": 6.519,
+  "categories": [
+   "pest_control_service"
+  ],
+  "name_has": "\\b(bee|bees|wasps?|hornets?|yellow ?jackets?|honey ?bees?|hive|swarm)\\b.{0,14}\\b(removals?|remov\\w*|relocat\\w*|control|extract\\w*|exterminat\\w*|catch\\w*|wrangler|busters?|gone)\\b|\\b(pest control|exterminat\\w*)\\b",
+  "name_must_not_have": "\\b(?:supply|supplies|spelling|associat|society|museum|wedding|mosquito district|department|honda|motorsport)"
+ },
+ {
+  "trade": "bat removal",
+  "us_companies_per_100k_people": 0.382,
+  "categories": [
+   "wildlife_control"
+  ],
+  "name_has": "\\bbats? (remov|control|exclu|guys?\\b|pros?\\b|special|proof|trap)|\\bwildlife (control|remov|solution|trap|exclu|pros?\\b|special|command|x\\b|damage)|\\bnuisance (animal|wildlife)|\\banimal (remov|trap)|\\b(raccoon|squirrel|varmint|critter|pest and wildlife|pest & wildlife) (control|remov|trap|gett|guard|catch|ridd|evict|squad)|trutech|skedaddle",
+  "name_must_not_have": "\\bpets?\\b|shelter|groom|rescue|sanctuary|refuge|management area|county animal (control|serv)|city of|commission|department|museum|dead animal|baseball|rehab"
+ },
+ {
+  "trade": "pet cremation",
+  "us_companies_per_100k_people": 0.343,
+  "categories": [
+   "pet_cemetery_and_crematorium_service"
+  ],
+  "name_has": "\\b(pets?|animals?|paws?|paw ?prints?|dogs?|cats?|companion\\w*|k9|equine|furry)\\b.{0,16}(cremat|crematory|memorial|funeral|cemetery|aftercare|burial|aquamation)|(cremat|aquamation)\\w* .{0,12}\\b(pets?|animals?)\\b|\\bpet (loss|rest|passing|heaven|angel)|rainbow bridge.{0,14}(pet|animal|cremat|vet)|pets? at (rest|peace)",
+  "name_must_not_have": "hospital|shelter|animal memorial (vet|clinic)|dog park|humane|weight|war |grooming|black cat"
+ }
+]
