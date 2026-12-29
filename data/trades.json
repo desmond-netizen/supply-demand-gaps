@@ -1,7 +1,9 @@
 [
  {
   "trade": "water well service",
-  "us_companies_per_100k_people": 1.514,
+  "family": "wells",
+  "times_checked": 21,
+  "times_real": 4,
   "categories": [
    "well_drilling"
   ],
@@ -10,7 +12,9 @@
  },
  {
   "trade": "well drilling",
-  "us_companies_per_100k_people": 1.612,
+  "family": "wells",
+  "times_checked": 11,
+  "times_real": 1,
   "categories": [
    "well_drilling"
   ],
@@ -19,7 +23,9 @@
  },
  {
   "trade": "septic pumping",
-  "us_companies_per_100k_people": 2.066,
+  "family": "septic",
+  "times_checked": 10,
+  "times_real": 1,
   "categories": [
    "septic_service"
   ],
@@ -28,7 +34,9 @@
  },
  {
   "trade": "septic tank installation",
-  "us_companies_per_100k_people": 2.033,
+  "family": "septic",
+  "times_checked": 30,
+  "times_real": 3,
   "categories": [
    "septic_service"
   ],
@@ -37,14 +45,18 @@
  },
  {
   "trade": "mobile home movers",
-  "us_companies_per_100k_people": 0.183,
+  "family": "mobile home movers",
+  "times_checked": 8,
+  "times_real": 3,
   "categories": [],
   "name_has": "(mobile|manufactured|modular|trailer) (home|house)s? .{0,20}(mov|transport|haul|toter|set ?up|relocat|service|install|level)|(mov|transport|haul|toter).{0,14} (mobile|manufactured) home|house (mov(ers|ing)|lift|rais)|structural mov",
   "name_must_not_have": "self storage|community|\\bpark\\b|homes? sales|parts|insurance|plumb|repair and remodel"
  },
  {
   "trade": "mobile home repair",
-  "us_companies_per_100k_people": 0.195,
+  "family": "mobile home repair",
+  "times_checked": 10,
+  "times_real": 8,
   "categories": [
    "mobile_home_repair"
   ],
@@ -53,28 +65,36 @@
  },
  {
   "trade": "pole barn builders",
-  "us_companies_per_100k_people": 0.39,
+  "family": "barns",
+  "times_checked": 21,
+  "times_real": 4,
   "categories": [],
   "name_has": "\\bpole (barn|building|shed)s?\\b|post frame|\\bbarn(s)? (builder|construct|compan)|(metal|steel|morton|cleary|agricultural|farm|lester|wick|fbi) buildings?\\b|barndomin|barnominium|(barns?|garages?) (and|&) (barns?|garages?|sheds)|\\bbuilders? of barns",
   "name_must_not_have": "steel building supply|veterin|auto|coffee|horse|museum|wedding|venue|products|brokers|historic|metal building supply|cafe|portable"
  },
  {
   "trade": "barndominium builders",
-  "us_companies_per_100k_people": 0.36,
+  "family": "barns",
+  "times_checked": 24,
+  "times_real": 7,
   "categories": [],
   "name_has": "\\b(?:barndo|(pole|post frame|metal|steel) (barn|building)s?\\b|post ?frame|barns? (build|construct)|(steel|metal) homes?\\b|barn builders|morton buildings|lester buildings|cleary building|wick buildings)",
   "name_must_not_have": "\\b(?:antique|wedding|tavern|grills?\\b|museum|supply|scraps?\\b|animal|events?\\b|church|coffee|convenience|bikes?\\b|community|products|roofing|department|demolition)"
  },
  {
   "trade": "metal building contractors",
-  "us_companies_per_100k_people": 0.51,
+  "family": "barns",
+  "times_checked": 6,
+  "times_real": 2,
   "categories": [],
   "name_has": "(metal|steel) (building|garage|barn|struct|carport)s?|pole (barn|building)s?|post frame|\\bcarports?\\b|pre ?engineered|\\bbarndominium",
   "name_must_not_have": "museum|historic|church|wedding|venue|event|apartment|red iron barn grill|restaurant"
  },
  {
   "trade": "house lifting",
-  "us_companies_per_100k_people": 0.752,
+  "family": "house lifting",
+  "times_checked": 22,
+  "times_real": 11,
   "categories": [
    "foundation_repair"
   ],
@@ -83,7 +103,9 @@
  },
  {
   "trade": "crane rental",
-  "us_companies_per_100k_people": 0.837,
+  "family": "crane rental",
+  "times_checked": 13,
+  "times_real": 0,
   "categories": [
    "crane_service"
   ],
@@ -92,7 +114,9 @@
  },
  {
   "trade": "dumpster rental",
-  "us_companies_per_100k_people": 1.482,
+  "family": "dumpster rental",
+  "times_checked": 11,
+  "times_real": 0,
   "categories": [
    "dumpster_rental"
   ],
@@ -101,14 +125,18 @@
  },
  {
   "trade": "portable toilet rental",
-  "us_companies_per_100k_people": 0.411,
+  "family": "portable toilet rental",
+  "times_checked": 19,
+  "times_real": 0,
   "categories": [],
   "name_has": "\\bport(a|able|o) ?(toilet|potty|potties|john|johns|jon|jons|restroom|can|cans|san|bathroom|sanitation)s?\\b|restroom trailer|(luxury|mobile|event) (restroom|toilet)s?|\\bpottys\\b|\\bjohnny on the spot\\b|\\bunited site services\\b|\\bporta ?kleen|\\bhoney ?bucket|\\btoilets? rental",
   "name_must_not_have": "potty training|\\bdogs?\\b|\\bpets?\\b|puppy|carpet|upholstery|\\bkids?\\b|flower"
  },
  {
   "trade": "party bus rental",
-  "us_companies_per_100k_people": 0.248,
+  "family": "party bus rental",
+  "times_checked": 11,
+  "times_real": 1,
   "categories": [
    "party_bus_rental"
   ],
@@ -117,7 +145,9 @@
  },
  {
   "trade": "tree removal",
-  "us_companies_per_100k_people": 6.514,
+  "family": "trees",
+  "times_checked": 4,
+  "times_real": 0,
   "categories": [
    "tree_service"
   ],
@@ -126,7 +156,9 @@
  },
  {
   "trade": "stump grinding",
-  "us_companies_per_100k_people": 6.51,
+  "family": "trees",
+  "times_checked": 6,
+  "times_real": 0,
   "categories": [
    "tree_service"
   ],
@@ -135,7 +167,9 @@
  },
  {
   "trade": "land clearing",
-  "us_companies_per_100k_people": 4.426,
+  "family": "clearing",
+  "times_checked": 6,
+  "times_real": 0,
   "categories": [
    "excavation_service"
   ],
@@ -144,14 +178,18 @@
  },
  {
   "trade": "forestry mulching",
-  "us_companies_per_100k_people": 0.211,
+  "family": "clearing",
+  "times_checked": 1,
+  "times_real": 0,
   "categories": [],
   "name_has": "\\bmulching\\b|(land|lot|tree|brush|site|right of way) ?clearing\\b|\\b(bush|brush) ?hog|brush (removal|control)|\\bforestry (services?|contract\\w*|clearing)",
   "name_must_not_have": "paint|hair|makeup|air ?brush|clearing ?house|suppl(y|ies)|\\bstate of\\b|state forestry|department"
  },
  {
   "trade": "excavation contractors",
-  "us_companies_per_100k_people": 4.923,
+  "family": "clearing",
+  "times_checked": 12,
+  "times_real": 0,
   "categories": [
    "excavation_service"
   ],
@@ -160,7 +198,9 @@
  },
  {
   "trade": "gravel delivery",
-  "us_companies_per_100k_people": 0.961,
+  "family": "gravel delivery",
+  "times_checked": 7,
+  "times_real": 0,
   "categories": [
    "sand_and_gravel_supplier"
   ],
@@ -169,7 +209,9 @@
  },
  {
   "trade": "sealcoating",
-  "us_companies_per_100k_people": 2.35,
+  "family": "paving",
+  "times_checked": 14,
+  "times_real": 2,
   "categories": [
    "paving_contractor"
   ],
@@ -178,7 +220,9 @@
  },
  {
   "trade": "parking lot striping",
-  "us_companies_per_100k_people": 3.538,
+  "family": "paving",
+  "times_checked": 25,
+  "times_real": 7,
   "categories": [
    "paving_contractor"
   ],
@@ -187,28 +231,36 @@
  },
  {
   "trade": "stamped concrete",
-  "us_companies_per_100k_people": 4.833,
+  "family": "stamped concrete",
+  "times_checked": 4,
+  "times_real": 1,
   "categories": [],
   "name_has": "\\b(?:concrete)",
   "name_must_not_have": "\\b(?:pumps?\\b|ready ?mix|redi ?mix|ready mixed|cutting|sawing|supply|blocks?\\b|products|plants?\\b|precast|pipes?\\b|batchs?\\b|materials|jungle|leveling|lifting|raising|jacking|polish|jewels?\\b|recycl|removal|association|asphalt and concrete supply|studio|skates?\\b|records)"
  },
  {
   "trade": "concrete leveling",
-  "us_companies_per_100k_people": 0.576,
+  "family": "concrete leveling",
+  "times_checked": 8,
+  "times_real": 1,
   "categories": [],
   "name_has": "concrete (level|lift|rais)|mud ?jack|slab ?jack|(slab|foam) (lift|level|jack|rais)|poly ?jack|\\blevel(ing)? concrete|foundation (repair|lift|level)|ram ?jack|(house|slab) leveling|a ?1 concrete leveling|groundworks",
   "name_must_not_have": "supply"
  },
  {
   "trade": "trenchless sewer repair",
-  "us_companies_per_100k_people": 0.571,
+  "family": "trenchless sewer repair",
+  "times_checked": 5,
+  "times_real": 1,
   "categories": [],
   "name_has": "trenchless|pipe ?(lining|bursting|relin)|sewer (line|repair|replace|service|lining|pipe|solution|special|contract|experts?|pros?|doctor|& drain|and drain)|(drain|rooter|plumbing) (& |and )?sewer|\\bno ?dig\\b|\\bcipp\\b",
   "name_must_not_have": "suppl(y|ies)|district|authority|city of|(water|water &|water and) sewer (service|dep)|department|\\butility\\b|utilities|\\bboard\\b|\\bfiber\\b|rental|agency|commission|equipment|manufactur|products|magazine"
  },
  {
   "trade": "basement waterproofing",
-  "us_companies_per_100k_people": 0.875,
+  "family": "basements",
+  "times_checked": 19,
+  "times_real": 1,
   "categories": [
    "waterproofing"
   ],
@@ -217,7 +269,9 @@
  },
  {
   "trade": "foundation repair",
-  "us_companies_per_100k_people": 1.138,
+  "family": "basements",
+  "times_checked": 23,
+  "times_real": 0,
   "categories": [
    "foundation_repair"
   ],
@@ -226,7 +280,9 @@
  },
  {
   "trade": "crawl space encapsulation",
-  "us_companies_per_100k_people": 1.334,
+  "family": "basements",
+  "times_checked": 4,
+  "times_real": 0,
   "categories": [
    "waterproofing",
    "foundation_repair"
@@ -236,7 +292,9 @@
  },
  {
   "trade": "chimney sweep",
-  "us_companies_per_100k_people": 1.534,
+  "family": "chimney sweep",
+  "times_checked": 24,
+  "times_real": 0,
   "categories": [
    "chimney_sweep",
    "chimney_service"
@@ -246,21 +304,27 @@
  },
  {
   "trade": "oil furnace repair",
-  "us_companies_per_100k_people": 0.207,
+  "family": "heating",
+  "times_checked": 1,
+  "times_real": 1,
   "categories": [],
   "name_has": "\\boil (heat|burner|furnace|boiler)|burner (service|repair)|heating oil|\\bfuel oil|\\bfurnace (repair|service|cleaning|(and|&))|\\bfurnace co|oil (company )?(and|&) (heating|hvac|plumbing)|heating (and|&) oil|fuels? (and|&) (heating|hvac)|boiler (repair|service)",
   "name_must_not_have": "oilfield|industrial|oil change|museum|market|coffee|historic|hot shop|glass"
  },
  {
   "trade": "boiler repair",
-  "us_companies_per_100k_people": 0.144,
+  "family": "heating",
+  "times_checked": 2,
+  "times_real": 0,
   "categories": [],
   "name_has": "\\bboilers?\\b",
   "name_must_not_have": "boiler ?maker|boiler (room|bar|house|brew|shop|nine)|^the boiler|boilers? (bar|grill|pub|brew)|museum|union|local \\d|\\bfcu\\b|maple syrup|religious|insurance|tank co|inspection|crab|seafood|coffee|restaurant|manufact|\\bparts\\b"
  },
  {
   "trade": "spray foam insulation",
-  "us_companies_per_100k_people": 1.989,
+  "family": "spray foam insulation",
+  "times_checked": 7,
+  "times_real": 0,
   "categories": [
    "insulation_installation"
   ],
@@ -269,7 +333,9 @@
  },
  {
   "trade": "plaster repair",
-  "us_companies_per_100k_people": 2.3,
+  "family": "plaster repair",
+  "times_checked": 25,
+  "times_real": 5,
   "categories": [
    "plasterer",
    "drywall_service",
@@ -280,7 +346,9 @@
  },
  {
   "trade": "pool demolition",
-  "us_companies_per_100k_people": 0.944,
+  "family": "pool demolition",
+  "times_checked": 1,
+  "times_real": 1,
   "categories": [
    "demolition_service"
   ],
@@ -289,7 +357,9 @@
  },
  {
   "trade": "hot tub repair",
-  "us_companies_per_100k_people": 2.338,
+  "family": "hot tub repair",
+  "times_checked": 17,
+  "times_real": 2,
   "categories": [
    "pool_and_hot_tub_service"
   ],
@@ -298,21 +368,27 @@
  },
  {
   "trade": "pond cleaning",
-  "us_companies_per_100k_people": 0.224,
+  "family": "pond cleaning",
+  "times_checked": 13,
+  "times_real": 6,
   "categories": [],
   "name_has": "\\bponds? (clean|service|maint|manage|care|restor|build|install|doctor|pro\\b|pros\\b|guy|& (water|lake|land|garden|fountain|water)|and (water|lake|garden|fountain)|construct|design|repair|solution|special|supply|supplies|store|company|co\\b|inc|llc)|(lakes?|water ?gardens?|aquariums?|fountains?|waterfalls?|koi) (&|and) ponds?|lakes? (manage|restor|doctor)|aquatic (weed|manage|service|system|biolog)|\\bwater gardens?\\b|\\bpondscap|aquascap|solitude lake|\\bkoi pond",
   "name_must_not_have": "district|\\bhoa\\b|apartment|condo|\\bpark\\b|village|resort|villas|tropical fish|\\binn\\b|aquatic (therapy|rehab)|restaurant|swim|old orchard koi|land rover"
  },
  {
   "trade": "seawall repair",
-  "us_companies_per_100k_people": 0.228,
+  "family": "seawall repair",
+  "times_checked": 3,
+  "times_real": 0,
   "categories": [],
   "name_has": "\\bsea ?walls?\\b|\\bbulk ?heads?\\b|\\bmarine (construction|contract\\w*|builders|structures|piling)|shoreline (stabil|restor|protect|construct)|\\brip ?rap|(docks?|piers?) (and|&) (seawall|bulkhead|lift|dock|pier)s?|\\bdock (builders?|construction|repair|building)|\\bpile ?driving",
   "name_must_not_have": "restaurant|tavern|\\bbar\\b|hotel|motel|\\binn\\b|apparel|coffee|condo|apartments|loading|door|landing|insulated|suppl(y|ies)|association|beach|bay ?(shore|front)|^(the )?sea ?wall$|hoonani|trail|\\bpark\\b|\\blot\\b|escape|plantation"
  },
  {
   "trade": "hurricane shutters",
-  "us_companies_per_100k_people": 0.133,
+  "family": "hurricane shutters",
+  "times_checked": 3,
+  "times_real": 0,
   "categories": [
    "shutters"
   ],
@@ -321,7 +397,9 @@
  },
  {
   "trade": "mobile rv repair",
-  "us_companies_per_100k_people": 0.882,
+  "family": "mobile rv repair",
+  "times_checked": 7,
+  "times_real": 0,
   "categories": [
    "recreation_vehicle_repair"
   ],
@@ -330,14 +408,18 @@
  },
  {
   "trade": "mobile diesel mechanic",
-  "us_companies_per_100k_people": 0.258,
+  "family": "mobile diesel mechanic",
+  "times_checked": 3,
+  "times_real": 0,
   "categories": [],
   "name_has": "diesel.{0,24} (mobile|roadside|road service|on ?site)|(mobile|roadside|on ?site|24 ?(hr|hour|7)|247).{0,24} (diesel|truck|trailer|fleet|semi|heavy duty) ?.{0,14}(repair|service|mechanic|maint)|mobile diesel|(truck|trailer|fleet|semi|diesel).{0,20} (mobile|roadside|road) (repair|service|mechanic)|road ?side diesel|(mobile|roadside) (fleet|semi|big rig)",
   "name_must_not_have": "detail|taco|food|\\bwash|glass|mobile rv|recreation|\\bgrill\\b|mobile home|sales|advertis|billboard|kitchen|\\bgame|tire (shop|store)|groom|alabama"
  },
  {
   "trade": "forklift repair",
-  "us_companies_per_100k_people": 0.585,
+  "family": "forklift repair",
+  "times_checked": 3,
+  "times_real": 0,
   "categories": [
    "forklift_dealer"
   ],
@@ -346,7 +428,9 @@
  },
  {
   "trade": "hydraulic cylinder repair",
-  "us_companies_per_100k_people": 0.823,
+  "family": "hydraulic cylinder repair",
+  "times_checked": 9,
+  "times_real": 2,
   "categories": [
    "hydraulic_repair_service",
    "hydraulic_equipment_supplier"
@@ -356,7 +440,9 @@
  },
  {
   "trade": "ice machine repair",
-  "us_companies_per_100k_people": 1.303,
+  "family": "cooling",
+  "times_checked": 12,
+  "times_real": 3,
   "categories": [
    "commercial_refrigeration"
   ],
@@ -365,7 +451,9 @@
  },
  {
   "trade": "commercial refrigeration repair",
-  "us_companies_per_100k_people": 1.344,
+  "family": "cooling",
+  "times_checked": 1,
+  "times_real": 0,
   "categories": [
    "commercial_refrigeration"
   ],
@@ -374,7 +462,9 @@
  },
  {
   "trade": "elevator repair",
-  "us_companies_per_100k_people": 0.685,
+  "family": "elevator repair",
+  "times_checked": 4,
+  "times_real": 0,
   "categories": [
    "elevator_service"
   ],
@@ -383,7 +473,9 @@
  },
  {
   "trade": "asbestos testing",
-  "us_companies_per_100k_people": 0.587,
+  "family": "asbestos testing",
+  "times_checked": 7,
+  "times_real": 2,
   "categories": [
    "environmental_testing_service"
   ],
@@ -392,7 +484,9 @@
  },
  {
   "trade": "bee removal",
-  "us_companies_per_100k_people": 6.519,
+  "family": "bee removal",
+  "times_checked": 11,
+  "times_real": 1,
   "categories": [
    "pest_control_service"
   ],
@@ -401,7 +495,9 @@
  },
  {
   "trade": "bat removal",
-  "us_companies_per_100k_people": 0.382,
+  "family": "bat removal",
+  "times_checked": 2,
+  "times_real": 0,
   "categories": [
    "wildlife_control"
   ],
@@ -410,7 +506,9 @@
  },
  {
   "trade": "pet cremation",
-  "us_companies_per_100k_people": 0.343,
+  "family": "pet cremation",
+  "times_checked": 12,
+  "times_real": 3,
   "categories": [
    "pet_cemetery_and_crematorium_service"
   ],

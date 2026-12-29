@@ -15,12 +15,14 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MILES = 20
+COUNT_MILES = 30   # count listed companies this far out
+TOO_MANY = 9       # towns with this many listed almost never held up when checked
+FEW_SEARCHES = 20  # a month; below this a gap is probably too small to pay
 US_PEOPLE = 341_800_000
 BUCKET = "overturemaps-us-west-2"
 ANSWERS = ["real_companies", "lead_sites", "nearby_trade_does_it", "company_to_call"]
-COLUMNS = ["rank", "trade", "city", "state", "people_20mi", "listed_companies",
-           "normal_for_this_size", "est_searches_month", "names_listed", "google", "maps",
+COLUMNS = ["rank", "trade", "city", "state", "people_20mi", "listed_30mi", "trade_record",
+           "est_searches_month", "note", "names_listed", "google", "maps",
            *ANSWERS, "verdict", "why"]
 
 
@@ -40,9 +42,9 @@ def read_csv(path):
     return list(csv.DictReader(text.splitlines()))
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, columns):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, COLUMNS, extrasaction="ignore")
+        w = csv.DictWriter(f, columns, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
@@ -76,9 +78,12 @@ def newest_release():
 def download(con, state, cities, path):
     """Save every open business in and just around the state."""
     release = newest_release()
-    pad = 0.5  # degrees, a bit more than 20 miles, so border cities see across the line
-    west, east = min(c["lon"] for c in cities) - pad, max(c["lon"] for c in cities) + pad
-    south, north = min(c["lat"] for c in cities) - pad, max(c["lat"] for c in cities) + pad
+    # Reach past the border so towns near it see companies on the other side.
+    up = COUNT_MILES / 69 + 0.02
+    side = [up / math.cos(math.radians(c["lat"])) for c in cities]
+    west = min(c["lon"] - s for c, s in zip(cities, side))
+    east = max(c["lon"] + s for c, s in zip(cities, side))
+    south, north = min(c["lat"] for c in cities) - up, max(c["lat"] for c in cities) + up
     print(f"Downloading {state} businesses from Overture Maps {release}. This takes a few minutes, once per state.")
     con.sql("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET http_timeout=120000")
     part = path.with_suffix(".part")
@@ -97,7 +102,7 @@ def download(con, state, cities, path):
 
 
 def companies_for(con, trade):
-    """Open businesses that match one trade, counted once per phone number."""
+    """Open businesses that match one trade: (id, name, lat, lon). Branches sharing a phone share an id."""
     sql = "(regexp_matches(nm, $has)" + (" OR list_contains($cats, cat))" if trade["categories"] else ")")
     args = {"has": trade["name_has"]}
     if trade["categories"]:
@@ -105,41 +110,58 @@ def companies_for(con, trade):
     if trade["name_must_not_have"]:
         sql += " AND NOT regexp_matches(nm, $no)"
         args["no"] = trade["name_must_not_have"]
-    return con.execute(f"""SELECT any_value(name), avg(lat), avg(lon) FROM places
-        WHERE {sql} GROUP BY coalesce(nullif(phone, ''), nm)""", args).fetchall()
+    return con.execute(f"""SELECT coalesce(nullif(phone, ''), nm), name, lat, lon
+        FROM places WHERE {sql}""", args).fetchall()
+
+
+def score(trade, listed):
+    """How promising a lead is. 0 means leave it out.
+
+    Trade record: how often this trade was a real gap when we checked it, pulled toward
+    1 in 10 for trades with few checks. Supply: 1 to 3 listed companies is best. None
+    listed is often a sign the listings missed them, so it scores like 4 to 8.
+    """
+    if listed >= TOO_MANY:
+        return 0
+    record = (trade["times_real"] + 1) / (trade["times_checked"] + 10)
+    return record * (1.5 if 1 <= listed <= 3 else 1)
 
 
 def find_gaps(cities, trades, searches, companies):
-    """companies: trade name -> [(name, lat, lon)]. Returns thin markets, best first."""
+    """companies: trade name -> [(id, name, lat, lon)]. Returns possible gaps, best first."""
     gaps = []
     for t in trades:
         for c in cities:
-            near = [n for n, lat, lon in companies[t["trade"]]
-                    if abs(lat - c["lat"]) < 0.4 and miles_between(c["lat"], c["lon"], lat, lon) <= MILES]
-            normal = t["us_companies_per_100k_people"] * c["people_20mi"] / 100_000
-            if normal < 1 or len(near) > normal / 2:
+            near = {key: name for key, name, lat, lon in companies[t["trade"]]
+                    if abs(lat - c["lat"]) < 0.5
+                    and miles_between(c["lat"], c["lon"], lat, lon) <= COUNT_MILES}
+            points = score(t, len(near))
+            if not points:
                 continue
             national = searches.get(t["trade"])
-            est = national * c["people_20mi"] / US_PEOPLE if national is not None else None
-            missing = 1 - len(near) / normal
+            est = None if national is None else national * c["people_20mi"] / US_PEOPLE
+            small = est is not None and est < FEW_SEARCHES
             gaps.append({
-                "trade": t["trade"], "city": c["city"], "state": c["state"],
-                "people_20mi": c["people_20mi"], "listed_companies": len(near),
-                "normal_for_this_size": round(normal, 1),
+                "trade": t["trade"], "family": t.get("family", t["trade"]),
+                "city": c["city"], "state": c["state"],
+                "people_20mi": c["people_20mi"], "listed_30mi": len(near),
+                "trade_record": f"real in {t['times_real']} of {t['times_checked']} checks",
                 "est_searches_month": "" if est is None else round(est),
-                "names_listed": "; ".join(sorted(near)[:8]),
-                "score": (0, normal - len(near)) if est is None else (1, est * missing)})
-    return sorted(gaps, key=lambda g: g["score"], reverse=True)
+                "note": "few searches, may be too small" if small else "",
+                "names_listed": "; ".join(sorted(n or "" for n in near.values())),
+                "order": (not small, points, c["people_20mi"])})
+    return sorted(gaps, key=lambda g: g["order"], reverse=True)
 
 
 def shortlist(gaps, top, per_trade):
-    out, used = [], {}
-    for g in gaps:
-        if len(out) == top:
-            break
-        if used.get(g["trade"], 0) == per_trade:
-            continue
+    out, used, taken, left = [], {}, set(), list(gaps)
+    while left and len(out) < top:
+        # Each town a trade already has makes the next one count a third less, so one trade can't fill the top.
+        g = max(left, key=lambda g: (g["order"][0], g["order"][1] * 0.65 ** used.get(g["trade"], 0), g["order"][2]))
         used[g["trade"]] = used.get(g["trade"], 0) + 1
+        taken.add((g["family"], g["city"]))
+        # Trades in one family do nearly the same work, so list a town once per family.
+        left = [x for x in left if used.get(x["trade"], 0) < per_trade and (x["family"], x["city"]) not in taken]
         q = urllib.parse.quote_plus(f"{g['trade']} {g['city']} {g['state']}")
         row = {**g, "rank": len(out) + 1, "google": f"https://www.google.com/search?q={q}",
                "maps": f"https://www.google.com/maps/search/?api=1&query={q}"}
@@ -195,7 +217,7 @@ def scan(args):
     except ImportError:
         sys.exit("DuckDB is missing. Run: python3 -m pip install -r requirements.txt")
     con = duckdb.connect()
-    saved = HERE / "downloads" / f"{state}.parquet"
+    saved = HERE / "downloads" / f"{state}-{COUNT_MILES}mi.parquet"
     saved.parent.mkdir(exist_ok=True)
     if args.refresh or not saved.exists():
         download(con, state, everywhere, saved)
@@ -204,28 +226,31 @@ def scan(args):
     gaps = find_gaps(cities, trades, load_searches(), {t["trade"]: companies_for(con, t) for t in trades})
     rows = shortlist(gaps, args.top, args.per_trade)
     if not rows:
-        sys.exit("No thin markets found. Try another state or trade.")
+        sys.exit("No possible gaps found. Try another state or trade.")
     out.parent.mkdir(parents=True, exist_ok=True)
-    write_csv(out, rows)
-    print(f"\n{'#':>3}  {'trade':<32}{'city':<22}{'people':>10}{'listed':>8}{'normal':>8}")
+    write_csv(out, rows, COLUMNS)
+    print(f"\n{'#':>3}  {'trade':<32}{'city':<22}{'people':>10}{'listed':>8}  trade record")
     for r in rows[:15]:
         print(f"{r['rank']:>3}  {r['trade']:<32}{r['city']:<22}{r['people_20mi']:>10,}"
-              f"{r['listed_companies']:>8}{r['normal_for_this_size']:>8}")
+              f"{r['listed_30mi']:>8}  {r['trade_record']}")
     print(f"\n{len(rows)} leads saved to {out}\nThese are leads, not proven gaps. Check each one, then run: "
           f'python3 gapfinder.py grade "{out}"')
 
 
 def grade(args):
+    if not Path(args.file).is_file():
+        sys.exit(f"Can't find {args.file}. Run a scan first, or check the file name.")
     rows = read_csv(args.file)
     if not rows or not {"people_20mi", *ANSWERS} <= set(rows[0]):
         sys.exit("That file is not a shortlist made by the scan command.")
     count = {}
     for r in rows:
+        r.pop(None, None)
         r["verdict"], r["why"] = verdict(r)
         count[r["verdict"]] = count.get(r["verdict"], 0) + 1
         if r["verdict"] != "not checked":
             print(f"{r['verdict']:<8}{r['trade']}, {r['city']} {r['state']}: {r['why']}")
-    write_csv(args.file, rows)
+    write_csv(args.file, rows, list(rows[0]))  # keep any columns the user added
     print("\n" + ", ".join(f"{n} {v}" for v, n in sorted(count.items())))
 
 
